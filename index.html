@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APK Guppy Farm — Premium Fancy Guppies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --midnight: #0A1628;
+      --deep: #0D1F3C;
+      --aqua: #00C9A7;
+      --aqua-dim: #00a889;
+      --pearl: #E8F4F8;
+      --coral: #FF6B6B;
+      --gold: #FFD166;
+      --glass: rgba(255,255,255,0.06);
+      --glass-border: rgba(0,201,167,0.2);
+      --text-light: #B8D4E8;
+      --text-dim: #6A8FAA;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--midnight);
+      color: var(--pearl);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 5%;
+      background: rgba(10,22,40,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: var(--pearl);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--aqua); }
+
+    .nav-links {
+      list-style: none; display: flex; gap: 2.2rem;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--text-light);
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--aqua); }
+
+    .nav-cta {
+      background: var(--aqua); color: var(--midnight);
+      padding: 0.55rem 1.4rem; border-radius: 50px;
+      font-weight: 600; font-size: 0.85rem;
+      text-decoration: none; transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: #00e8c0; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 7rem 5% 4rem;
+      background: radial-gradient(ellipse 80% 70% at 60% 50%, #0d3040 0%, var(--midnight) 70%);
+    }
+
+    /* Animated bubbles */
+    .bubbles {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .bubble {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(0,201,167,0.3), rgba(0,201,167,0.04));
+      border: 1px solid rgba(0,201,167,0.15);
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      from { transform: translateY(110vh) scale(0.8); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      to   { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Floating fish SVG */
+    .fish-bg {
+      position: absolute; right: 3%; top: 50%;
+      transform: translateY(-50%);
+      width: min(52%, 560px); opacity: 0.12;
+      pointer-events: none;
+      animation: fishFloat 6s ease-in-out infinite;
+    }
+    @keyframes fishFloat {
+      0%,100% { transform: translateY(-50%) translateX(0); }
+      50%      { transform: translateY(-52%) translateX(-12px); }
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 600px; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(0,201,167,0.12); border: 1px solid var(--glass-border);
+      color: var(--aqua); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 0.35rem 1rem; border-radius: 50px; margin-bottom: 1.4rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--aqua); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.12; font-weight: 700;
+      margin-bottom: 1.3rem;
+    }
+    h1 em { font-style: italic; color: var(--aqua); }
+
+    .hero-sub {
+      font-size: 1.05rem; line-height: 1.7;
+      color: var(--text-light); margin-bottom: 2.2rem;
+      max-width: 480px;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--aqua); color: var(--midnight);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none; transition: all 0.2s;
+      box-shadow: 0 0 28px rgba(0,201,167,0.35);
+    }
+    .btn-primary:hover { background: #00e8c0; transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,201,167,0.5); }
+
+    .btn-ghost {
+      border: 1.5px solid var(--glass-border); color: var(--pearl);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-weight: 500; font-size: 0.95rem;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--aqua); color: var(--aqua); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+      padding-top: 2rem; border-top: 1px solid var(--glass-border);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--aqua);
+    }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-dim); letter-spacing: 0.5px; margin-top: 0.15rem; }
+
+    /* ── WAVE DIVIDER ── */
+    .wave { width: 100%; display: block; margin-bottom: -2px; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 5.5rem 5%; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--aqua); margin-bottom: 0.7rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+    h2 span { color: var(--aqua); }
+    .section-desc {
+      color: var(--text-light); font-size: 1rem; line-height: 1.75;
+      max-width: 520px;
+    }
+
+    /* ── FEATURED FISH ── */
+    #collection { background: var(--deep); }
+
+    .collection-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem; gap: 1rem; flex-wrap: wrap;
+    }
+
+    .fish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .fish-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .fish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px var(--aqua);
+    }
+
+    .fish-img-wrap {
+      height: 200px; overflow: hidden;
+      background: linear-gradient(135deg, #0d2a3c, #0a1e30);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .fish-emoji { font-size: 5rem; filter: drop-shadow(0 4px 20px rgba(0,201,167,0.4)); }
+    .fish-badge {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--coral); color: #fff;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;
+      padding: 0.25rem 0.7rem; border-radius: 50px;
+    }
+    .fish-badge.new { background: var(--gold); color: var(--midnight); }
+
+    .fish-info { padding: 1.3rem 1.4rem 1.5rem; }
+    .fish-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem;
+    }
+    .fish-strain { font-size: 0.8rem; color: var(--aqua); font-weight: 500; margin-bottom: 0.7rem; }
+    .fish-desc-short { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; margin-bottom: 1rem; }
+
+    .fish-footer { display: flex; align-items: center; justify-content: space-between; }
+    .fish-price {
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--gold);
+    }
+    .fish-price span { font-size: 0.75rem; color: var(--text-dim); font-weight: 400; margin-left: 2px; }
+
+    .btn-sm {
+      background: transparent; border: 1.5px solid var(--aqua);
+      color: var(--aqua); padding: 0.4rem 1rem; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s; text-decoration: none;
+    }
+    .btn-sm:hover { background: var(--aqua); color: var(--midnight); }
+
+    /* ── WHY US ── */
+    #why { background: var(--midnight); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      margin-top: 3rem;
+    }
+
+    .why-list { display: flex; flex-direction: column; gap: 1.8rem; }
+
+    .why-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .why-icon {
+      width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+      background: rgba(0,201,167,0.1); border: 1px solid var(--glass-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .why-text h3 {
+      font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem;
+    }
+    .why-text p { font-size: 0.87rem; color: var(--text-light); line-height: 1.65; }
+
+    .why-visual {
+      background: linear-gradient(135deg, #0d2a3c 0%, #091828 100%);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px; padding: 3rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .why-visual::before {
+      content: ''; position: absolute; inset: -40%;
+      background: radial-gradient(circle, rgba(0,201,167,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .why-visual-fish { font-size: 7rem; display: block; margin-bottom: 1.5rem;
+      animation: fishFloat 5s ease-in-out infinite; }
+    .quality-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1.5rem; }
+    .qtag {
+      background: rgba(0,201,167,0.1); border: 1px solid var(--glass-border);
+      color: var(--aqua); font-size: 0.75rem; font-weight: 500;
+      padding: 0.3rem 0.8rem; border-radius: 50px;
+    }
+
+    /* ── PROCESS ── */
+    #process { background: var(--deep); }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+
+    .step-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px; padding: 2rem 1.5rem;
+      position: relative;
+    }
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem; font-weight: 700;
+      color: rgba(0,201,167,0.12); line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+    .step-icon { font-size: 1.8rem; margin-bottom: 0.8rem; display: block; }
+    .step-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .step-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.65; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--midnight); }
+    .gallery-header { margin-bottom: 2.5rem; }
+
+    .gallery-scroll {
+      display: flex; gap: 1.2rem; overflow-x: auto; padding-bottom: 1rem;
+      scrollbar-width: thin; scrollbar-color: var(--glass-border) transparent;
+    }
+    .gallery-item {
+      flex-shrink: 0; width: 220px; height: 220px;
+      background: linear-gradient(135deg, #0d2a3c, #091828);
+      border: 1px solid var(--glass-border); border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; transition: transform 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+    .gallery-item:hover { transform: scale(1.04); border-color: var(--aqua); }
+
+    /* ── TESTIMONIALS ── */
+    #reviews { background: var(--deep); }
+    .review-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .review-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 18px; padding: 1.8rem;
+    }
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .review-text { font-size: 0.9rem; color: var(--text-light); line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 0.8rem; }
+    .reviewer-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--aqua), #004f42);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 700; color: var(--midnight);
+    }
+    .reviewer-name { font-size: 0.9rem; font-weight: 600; }
+    .reviewer-loc { font-size: 0.75rem; color: var(--text-dim); }
+
+    /* ── CONTACT / CTA ── */
+    #contact {
+      background: radial-gradient(ellipse 80% 80% at 50% 50%, #0d3040 0%, var(--midnight) 80%);
+      text-align: center; padding: 6rem 5%;
+    }
+    #contact h2 { margin: 0 auto 1rem; }
+    #contact .section-desc { margin: 0 auto 2.5rem; }
+
+    .contact-cards {
+      display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 3rem;
+    }
+    .contact-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 18px; padding: 1.8rem 2rem;
+      text-align: center; min-width: 180px;
+      transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none; color: var(--pearl);
+    }
+    .contact-card:hover { border-color: var(--aqua); transform: translateY(-4px); }
+    .contact-icon { font-size: 2rem; margin-bottom: 0.6rem; display: block; }
+    .contact-lbl { font-size: 0.75rem; color: var(--text-dim); margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 1px; }
+    .contact-val { font-size: 0.95rem; font-weight: 600; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060f1e; padding: 2.5rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      border-top: 1px solid var(--glass-border);
+    }
+    .footer-copy { font-size: 0.82rem; color: var(--text-dim); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.82rem; color: var(--text-dim); text-decoration: none; }
+    .footer-links a:hover { color: var(--aqua); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .why-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-stats { gap: 1.5rem; }
+      .fish-bg { display: none; }
+      footer { flex-direction: column; text-align: center; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">APK <span>Guppy</span> Farm</div>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+  <!-- Bubbles -->
+  <div class="bubbles" id="bubbles"></div>
+
+  <!-- Decorative fish -->
+  <svg class="fish-bg" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="200" cy="150" rx="160" ry="90" fill="rgba(0,201,167,0.15)" />
+    <path d="M360 150 C400 110 470 130 490 150 C470 170 400 190 360 150Z" fill="rgba(0,201,167,0.2)" />
+    <circle cx="130" cy="135" r="12" fill="rgba(0,201,167,0.4)" />
+    <ellipse cx="200" cy="150" rx="60" ry="35" fill="rgba(0,201,167,0.1)" />
+    <!-- decorative dots -->
+    <circle cx="80" cy="90" r="4" fill="rgba(255,209,102,0.5)" />
+    <circle cx="320" cy="200" r="6" fill="rgba(0,201,167,0.4)" />
+    <circle cx="440" cy="100" r="3" fill="rgba(255,107,107,0.5)" />
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Fancy Guppy Specialists Since 2018</div>
+    <h1>Where Every<br/><em>Fin Tells</em><br/>a Story</h1>
+    <p class="hero-sub">
+      Hand-selected, premium line-bred guppies raised with precision and passion.
+      From Moscow Blues to Red Dragon Albinos — find your perfect fish at APK Guppy Farm.
+    </p>
+    <div class="hero-btns">
+      <a href="#collection" class="btn-primary">Browse Collection</a>
+      <a href="#why" class="btn-ghost">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-lbl">Strains Available</div>
+      </div>
+      <div>
+        <div class="stat-num">5K+</div>
+        <div class="stat-lbl">Happy Customers</div>
+      </div>
+      <div>
+        <div class="stat-num">6 yrs</div>
+        <div class="stat-lbl">Of Excellence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<svg class="wave" viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#0D1F3C"/>
+</svg>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="collection-header reveal">
+    <div>
+      <div class="section-label">Our Fish</div>
+      <h2>Featured <span>Strains</span></h2>
+    </div>
+    <p class="section-desc">Every strain is line-bred in-house for consistent colour, finnage, and genetic health.</p>
+  </div>
+
+  <div class="fish-grid">
+
+    <div class="fish-card reveal">
+      <div class="fish-img-wrap">
+        <span class="fish-emoji">🐟</span>
+        <span class="fish-badge">Hot</span>
+      </div>
+      <div class="fish-info">
+        <div class="fish-strain">Metalhead Series</div>
+        <div class="fish-name">Moscow Blue</div>
+        <p class="fish-desc-short">Shimmering cobalt body with a full fan tail. A show-stopper in any planted tank.</p>
+        <div class="fish-footer">
+          <div class="fish-price">₹450 <span>/ pair</span></div>
+          <a href="#contact" class="btn-sm">Inquire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fish-card reveal">
+      <div class="fish-img-wrap" style="background: linear-gradient(135deg, #3a0a0a, #200808);">
+        <span class="fish-emoji">🐠</span>
+        <span class="fish-badge new">New</span>
+      </div>
+      <div class="fish-info">
+        <div class="fish-strain">Dragon Line</div>
+        <div class="fish-name">Red Dragon Albino</div>
+        <p class="fish-desc-short">Fiery red scales with snow-white eyes. Bred for extreme colour saturation and large caudal fins.</p>
+        <div class="fish-footer">
+          <div class="fish-price">₹600 <span>/ pair</span></div>
+          <a href="#contact" class="btn-sm">Inquire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fish-card reveal">
+      <div class="fish-img-wrap" style="background: linear-gradient(135deg, #0a2a12, #091a0e);">
+        <span class="fish-emoji">🐡</span>
+      </div>
+      <div class="fish-info">
+        <div class="fish-strain">Neon Collection</div>
+        <div class="fish-name">Green Cobra</div>
+        <p class="fish-desc-short">Distinctive snake-skin pattern with vivid green highlights. Highly sought after by collectors.</p>
+        <div class="fish-footer">
+          <div class="fish-price">₹500 <span>/ pair</span></div>
+          <a href="#contact" class="btn-sm">Inquire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fish-card reveal">
+      <div class="fish-img-wrap" style="background: linear-gradient(135deg, #2a1a00, #1a1000);">
+        <span class="fish-emoji">🦈</span>
+        <span class="fish-badge">Premium</span>
+      </div>
+      <div class="fish-info">
+        <div class="fish-strain">Ribbon Tail Series</div>
+        <div class="fish-name">Yellow Lace</div>
+        <p class="fish-desc-short">Lacework finnage in warm gold hues. Ribbon tail variant with exceptional water flow in tanks.</p>
+        <div class="fish-footer">
+          <div class="fish-price">₹550 <span>/ pair</span></div>
+          <a href="#contact" class="btn-sm">Inquire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fish-card reveal">
+      <div class="fish-img-wrap" style="background: linear-gradient(135deg, #1a0a2a, #100818);">
+        <span class="fish-emoji">🐟</span>
+        <span class="fish-badge new">New</span>
+      </div>
+      <div class="fish-info">
+        <div class="fish-strain">Galaxy Line</div>
+        <div class="fish-name">Purple Moscow</div>
+        <p class="fish-desc-short">Deep violet metallic sheen with a sword tail. Rare genetics, limited stock available each season.</p>
+        <div class="fish-footer">
+          <div class="fish-price">₹700 <span>/ pair</span></div>
+          <a href="#contact" class="btn-sm">Inquire</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fish-card reveal">
+      <div class="fish-img-wrap" style="background: linear-gradient(135deg, #002a2a, #001818);">
+        <span class="fish-emoji">🐠</span>
+      </div>
+      <div class="fish-info">
+        <div class="fish-strain">Tuxedo Classic</div>
+        <div class="fish-name">Half Black Blue</div>
+        <p class="fish-desc-short">Classic tuxedo half-black body with cerulean fan tail. A timeless beauty for beginners and pros alike.</p>
+        <div class="fish-footer">
+          <div class="fish-price">₹380 <span>/ pair</span></div>
+          <a href="#contact" class="btn-sm">Inquire</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WAVE -->
+<svg class="wave" viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="background:#0D1F3C">
+  <path d="M0,30 C360,0 1080,60 1440,30 L1440,60 L0,60 Z" fill="#0A1628"/>
+</svg>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-label reveal">Why APK</div>
+  <h2 class="reveal">Bred with <span>Purpose</span></h2>
+  <div class="why-grid reveal">
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-icon">🔬</div>
+        <div class="why-text">
+          <h3>Scientific Line Breeding</h3>
+          <p>Our selective breeding program spans multiple generations. We track genetics to eliminate disease and intensify colour traits with every spawn.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🌊</div>
+        <div class="why-text">
+          <h3>Pristine Water Conditions</h3>
+          <p>Farm tanks are maintained at optimal pH, hardness, and temperature 24/7 — fish shipped to you are already conditioned for home aquarium life.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📦</div>
+        <div class="why-text">
+          <h3>Live Arrival Guarantee</h3>
+          <p>Every order is packed with pure oxygen, heat packs, and stress-reducing compounds. We guarantee live arrival or a full replacement.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🤝</div>
+        <div class="why-text">
+          <h3>Breeder Support</h3>
+          <p>Buy from us once, get a lifetime advisor. We answer husbandry questions for every customer, no matter how long ago you ordered.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <span class="why-visual-fish">🐟</span>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:0.5rem;">100% Captive Bred</h3>
+      <p style="color:var(--text-light); font-size:0.9rem; line-height:1.7;">No wild-caught fish. Every specimen is raised on our farm in clean, controlled conditions and acclimatised to life in a home aquarium before shipping.</p>
+      <div class="quality-tags">
+        <span class="qtag">Disease-screened</span>
+        <span class="qtag">Well-fed</span>
+        <span class="qtag">4+ weeks old</span>
+        <span class="qtag">Live guarantee</span>
+        <span class="qtag">Pair matched</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label reveal">How It Works</div>
+  <h2 class="reveal">From Farm to <span>Your Tank</span></h2>
+  <p class="section-desc reveal">Simple, transparent, and stress-free ordering process.</p>
+
+  <div class="process-steps">
+    <div class="step-card reveal">
+      <div class="step-num">01</div>
+      <span class="step-icon">🔍</span>
+      <h3>Browse &amp; Choose</h3>
+      <p>Explore our full catalogue. Filter by strain, tail type, or colour. Message us for stock availability and photos of current batches.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">02</div>
+      <span class="step-icon">💬</span>
+      <h3>Confirm Your Order</h3>
+      <p>Reach us via WhatsApp or Instagram. We'll send you photos of the exact fish before packing — no surprises.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">03</div>
+      <span class="step-icon">📦</span>
+      <h3>Expert Packing</h3>
+      <p>Fish are fasted 24 hours, double-bagged with oxygen, and insulated for your climate zone. Shipped via express courier.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">04</div>
+      <span class="step-icon">🏠</span>
+      <h3>Arrive &amp; Acclimate</h3>
+      <p>Follow our included acclimation guide. Float, drip, release — your new fish are home within the hour.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-label">Gallery</div>
+    <h2>Life at <span>the Farm</span></h2>
+  </div>
+  <div class="gallery-scroll reveal">
+    <div class="gallery-item">🐟</div>
+    <div class="gallery-item">🐠</div>
+    <div class="gallery-item">🐡</div>
+    <div class="gallery-item">🦈</div>
+    <div class="gallery-item">🐟</div>
+    <div class="gallery-item">🐠</div>
+    <div class="gallery-item">🌿</div>
+    <div class="gallery-item">💧</div>
+  </div>
+  <p style="font-size:0.8rem; color:var(--text-dim); margin-top:1rem;">
+    ← Scroll to explore &nbsp;·&nbsp; Follow us on Instagram <strong style="color:var(--aqua)">@apkguppyfarm</strong> for daily fish photos
+  </p>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-label reveal">Reviews</div>
+  <h2 class="reveal">What Our <span>Customers Say</span></h2>
+  <div class="review-grid">
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The Moscow Blues arrived in perfect health — colours even more vibrant than the photos. APK's packaging is genuinely impressive."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">R</div>
+        <div>
+          <div class="reviewer-name">Rahul M.</div>
+          <div class="reviewer-loc">Chennai, Tamil Nadu</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Ordered 5 pairs of Red Dragons. All arrived alive and happy. The live guarantee gave me confidence for my first online fish order."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">P</div>
+        <div>
+          <div class="reviewer-name">Priya K.</div>
+          <div class="reviewer-loc">Bengaluru, Karnataka</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Best guppy breeder I've found in India. The fish are clearly well-cared for — eating immediately, no signs of stress at all."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div>
+          <div class="reviewer-name">Arun S.</div>
+          <div class="reviewer-loc">Coimbatore, Tamil Nadu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Get in Touch</div>
+  <h2 class="reveal" style="max-width:600px; margin:0 auto 1rem;">Ready to Find Your <span>Perfect Fish?</span></h2>
+  <p class="section-desc reveal">Reach out via any channel below. We respond within a few hours and always send photos of available stock before you commit.</p>
+  <div class="hero-btns" style="justify-content:center; margin-bottom:1rem;" class="reveal">
+    <a href="#contact" class="btn-primary">📲 Message Us Now</a>
+  </div>
+  <div class="contact-cards">
+    <a href="https://wa.me/919999999999" class="contact-card reveal">
+      <span class="contact-icon">💬</span>
+      <div class="contact-lbl">WhatsApp</div>
+      <div class="contact-val">+91 99999 99999</div>
+    </a>
+    <a href="https://instagram.com/apkguppyfarm" class="contact-card reveal">
+      <span class="contact-icon">📸</span>
+      <div class="contact-lbl">Instagram</div>
+      <div class="contact-val">@apkguppyfarm</div>
+    </a>
+    <a href="mailto:info@apkguppyfarm.com" class="contact-card reveal">
+      <span class="contact-icon">✉️</span>
+      <div class="contact-lbl">Email</div>
+      <div class="contact-val">info@apkguppyfarm.com</div>
+    </a>
+    <div class="contact-card reveal">
+      <span class="contact-icon">📍</span>
+      <div class="contact-lbl">Location</div>
+      <div class="contact-val">Tamil Nadu, India</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2024 APK Guppy Farm. All rights reserved. Made with 🐟 in Tamil Nadu.</div>
+  <div class="footer-links">
+    <a href="#collection">Collection</a>
+    <a href="#why">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Animate bubbles
+  const container = document.getElementById('bubbles');
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = Math.random() * 60 + 15;
+    b.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*12+8}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    container.appendChild(b);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // stagger siblings
+        const siblings = e.target.parentElement.querySelectorAll('.reveal');
+        siblings.forEach((s, i) => {
+          setTimeout(() => s.classList.add('visible'), i * 80);
+        });
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Nav active highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#'+current ? 'var(--aqua)' : '';
+    });
+  });
+</script>
+</body>
+</html>
